@@ -2,7 +2,7 @@
 
 The seven trained checkpoints are distributed through the companion data/model archive:
 
-<https://doi.org/10.5281/zenodo.21337993>
+<https://doi.org/10.5281/zenodo.24679486>
 
 Expected files:
 

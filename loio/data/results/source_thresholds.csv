@@ -1,0 +1,7 @@
+target,sources,inner_seed,n_validation_instruments,n_validation_runs,c
+fusion2,"fusion3,lumos1,qe_hf3,qe_hf4,qe_plus",100,5,600,0.5537910254410743
+fusion3,"fusion2,lumos1,qe_hf3,qe_hf4,qe_plus",100,5,600,0.5728920865876803
+lumos1,"fusion2,fusion3,qe_hf3,qe_hf4,qe_plus",100,5,600,0.540811133591154
+qe_hf3,"fusion2,fusion3,lumos1,qe_hf4,qe_plus",100,5,600,0.6042982236413267
+qe_hf4,"fusion2,fusion3,lumos1,qe_hf3,qe_plus",100,5,600,0.5711950826699498
+qe_plus,"fusion2,fusion3,lumos1,qe_hf3,qe_hf4",100,5,600,0.43228564149734366

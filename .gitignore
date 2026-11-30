@@ -13,6 +13,18 @@ __pycache__/
 data/raw/
 data/processed/
 models/*.pt
+/loio/models/
 
 # Local outputs
 predictions.csv
+
+# Exploratory work is not part of the public source release.
+/experiment/
+
+# LOIO reference predictions and newly generated reproduction outputs.
+!/loio/data/results/predictions.csv
+/loio/data/reproduction/
+/loio/data/reproduced_metrics/
+
+# Root-level temporary workspaces are not part of the source release.
+/tmp_*/

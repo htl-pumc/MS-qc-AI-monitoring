@@ -1,0 +1,25 @@
+{
+  "target": "qe_plus",
+  "seed": 42,
+  "source_instruments": [
+    "fusion2",
+    "fusion3",
+    "lumos1",
+    "qe_hf3",
+    "qe_hf4"
+  ],
+  "model_sha256": "91af55d67285adf1704ccccb0f958eb10cb99dd985744dd1ac8c42e249296ef0",
+  "reference_sha256": "52b88eaf4b147aa192e762c8880960de5e07e3728cd059ccbcb77dc346b91280",
+  "source_scale": {
+    "good_median": -4.16791296005249,
+    "bad_minus_good_gap": 56.9038290977478
+  },
+  "source_threshold": {
+    "rule": "fixed",
+    "c": 0.43228564149734366
+  },
+  "format": "loio_fixed_threshold_v1",
+  "inner_calibration_seed": 100,
+  "target_labels_used_for_calibration": false,
+  "target_batch_statistics_used": false
+}

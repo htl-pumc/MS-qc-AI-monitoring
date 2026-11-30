@@ -2,6 +2,16 @@
 
 This repository contains the code and reported results for instrument-specific quality monitoring of mass spectrometry QC samples. The trained models and large data files are distributed through a companion archive. Six instruments use a DDA preprocessing workflow, while the M3 dataset uses a DIA preprocessing workflow. All instruments use the same downstream VAE+MLP architecture and are trained independently.
 
+LOIO reproduction code and supporting data are in [`loio/`](loio/). Download the saved models and paired preprocessing references and calibration parameters from [`loio_artifacts_v1.tar.gz`](https://zenodo.org/records/24679486/files/loio_artifacts_v1.tar.gz?download=1). From the repository root, extract the archive with:
+
+```bash
+tar -xzf /path/to/loio_artifacts_v1.tar.gz
+```
+
+The archive preserves the `loio/models/`, `loio/data/`, and `loio/scripts/` directory structure.
+
+Reproduction code for the CUDA ablation and baseline comparison is in [`ablation_and_baseline/`](ablation_and_baseline/). Rerunning the comparison generates the tables needed for plotting.
+
 ## Main results
 
 The published analysis uses five-fold stratified cross-validation for each instrument.
@@ -134,13 +144,23 @@ Use `python scripts/run_model.py --help` and the subcommand help pages for all o
 
 ## Data and model availability
 
-The input data, processed feature matrices, and pretrained checkpoints are
-archived on Zenodo (version 1.0.0):
+The original mass spectrometry raw files for the benchmark datasets have been deposited to ProteomeXchange under accession **PXD088187**.
 
-<https://doi.org/10.5281/zenodo.21337993>
+Sample metadata are provided in [Supplemental Table 1.xlsx](Supplemental%20Table%201.xlsx). The workbook contains one sheet for each of the six DDA instruments and covers 720 runs, with batch identifiers, original sample identifiers, Firmiana experiment numbers, gradient lengths, pass/comment annotations, and raw-file names. The modeling labels are provided separately in [`data/sample_labels.csv`](data/sample_labels.csv).
 
-The archived files, sizes, and SHA-256 checksums are listed in
-`artifacts_manifest.tsv`.
+The updated Zenodo record includes the original input data, processed feature
+matrices, seven instrument-specific checkpoints, and the LOIO and revision
+archives:
+
+<https://doi.org/10.5281/zenodo.24679486>
+
+The original data and model files, sizes, and SHA-256 checksums are listed in
+[`artifacts_manifest.tsv`](artifacts_manifest.tsv). The contents of the two
+supplementary archives are documented in
+[`loio_artifacts_v1_manifest.tsv`](https://zenodo.org/records/24679486/files/loio_artifacts_v1_manifest.tsv?download=1)
+and
+[`revision_code_and_figures_v1_manifest.tsv`](https://zenodo.org/records/24679486/files/revision_code_and_figures_v1_manifest.tsv?download=1)
+on Zenodo.
 
 ## Citation
 

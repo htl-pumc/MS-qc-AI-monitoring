@@ -4,7 +4,7 @@ Large input and processed files are distributed through the companion data/model
 
 Archive URL:
 
-<https://doi.org/10.5281/zenodo.21337993>
+<https://doi.org/10.5281/zenodo.24679486>
 
 ## DDA inputs
 
