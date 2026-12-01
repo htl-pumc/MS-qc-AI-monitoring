@@ -63,14 +63,6 @@ def main():
     assert not folds.duplicated(['method','instrument','fold']).any()
     assert set(folds.method)==set(N) and set(folds.instrument)==set(INSTRUMENTS)
     figure(folds,out)
-    (out/'Supplementary_Figure_11_legend.txt').write_text(
-        'Supplementary Figure 11. Ablation and baseline comparisons.\n'
-        'A, dual-feature, raw-only and clean-only VAE–MLP and direct MLP. B, full VAE–MLP, direct MLP, logistic regression, random forest and fixed-direction raw missingness rate. '
-        'Open points are the five outer folds; filled points are their means. Six DDA instruments are modeled separately and M3 is an independent DIA dataset. All methods use the same fixed features, labels and outer splits. Neural models use the recorded CUDA configuration.\n\n'
-        'Tables report mean fold ROC AUC, average precision (sklearn average_precision_score), sample SD (ddof=1), and separately labeled pooled OOF estimates. DDA_equal_weight is an equal-instrument auxiliary mean, not a pooled-sample metric; M3 is excluded. Default LR/RF are shown in the figure; their nested-tuned results are retained in the tables. '
-        'Folds overlap in training data and are not independent experimental replicates. No significance or equivalence claim is made. Fixed feature construction predates CV, so this is exploratory rather than fully leakage-free or prospective validation. '
-        'Changing feature channels or removing the VAE changes input dimensions, capacity and training objectives; this is not a one-parameter causal comparison. Times are descriptive, not hardware benchmarks. \n\n'
-    )
-    print(f'Generated S11 figures and caption in {out}')
+    print(f'Generated S11 figures in {out}')
 
 if __name__=='__main__':main()

@@ -5,7 +5,7 @@
 | File | Purpose |
 |---|---|
 | `run.py` | Run matched per-instrument five-fold comparisons: dual/raw-only/clean-only VAE–MLP, direct MLP, default and internally tuned logistic regression/random forest, and raw missingness rate. Export S11 tables and generate the figure. |
-| `plot.py` | Redraw Supplementary Figure 11 and its caption from `Supplementary_Table_S11_folds.csv`. |
+| `plot.py` | Redraw Supplementary Figure 11 from `Supplementary_Table_S11_folds.csv`. |
 | `evaluate.py` | Use retained scores to compute training-threshold classification diagnostics and exploratory paired AUC comparisons. |
 
 ## LOIO overview
