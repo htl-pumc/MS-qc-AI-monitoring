@@ -4,43 +4,32 @@
 
 | File | Purpose |
 |---|---|
-| `run.py` | Run matched per-instrument five-fold comparisons: dual/raw-only/clean-only VAE–MLP, direct MLP, default and internally tuned logistic regression/random forest, and raw missingness rate. Export S11 tables and generate the figure. |
-| `plot.py` | Redraw Supplementary Figure 11 from `Supplementary_Table_S11_folds.csv`. |
-| `evaluate.py` | Use retained scores to compute training-threshold classification diagnostics and exploratory paired AUC comparisons. |
+| `run.py` | Run the matched five-fold ablation and baseline comparisons, export the result tables, and generate Supplementary Figure 11. |
+| `plot.py` | Redraw Supplementary Figure 11 from the generated fold-level table. |
+| `evaluate.py` | Compute training-threshold classification diagnostics and exploratory paired AUC comparisons from retained scores. |
 
-## LOIO overview
+## Method overview
 
-LOIO is implemented separately in [`../loio/`](../loio/). Each rotation holds out one DDA instrument (120 runs) and uses the other five (600 runs) to fit the peptide panel, reference limits and VAE–MLP. Each run is log-transformed and median-centered over source-defined anchors, then encoded as cleaned and raw missingness. The VAE learns from source-good runs; the MLP learns good/bad classification and outputs logits. Score scaling and the fixed classification threshold use source data only, with the threshold learned through source-instrument leave-one-out validation. The frozen pipeline is tested on the held-out instrument using seeds 42, 100 and 2026, repeating for all six instruments.
+The six DDA instruments are modeled separately, and M3 is treated as an independent DIA cohort. All methods use the same fixed features, labels, and matched stratified five-fold splits. The comparison includes dual-channel, raw-only, and clean-only VAE–MLP models; a direct MLP; default and nested three-fold-tuned logistic regression and random forest models; and raw missingness rate. Neural models use CUDA with PyTorch 2.6.0, while logistic regression and random forest run on CPU.
 
-The scripts in this directory instead compare methods within each instrument; M3 is an independently modeled DIA cohort.
+The reported summaries include fold-level and pooled out-of-fold ROC AUC and average precision. The optional evaluation script also calculates classification diagnostics using thresholds selected from training scores and exploratory paired AUC comparisons.
 
 ## Rerun commands
 
-Run the commands below from `ablation_and_baseline/`. The comparisons read
-`../data/processed/<instrument>/missingness_features.csv.gz` when present, or
-fall back to `missingness_features.csv`, together with `sample_labels.csv`.
-Settings come from `../config/reported_cv.csv`.
+Run these commands from `ablation_and_baseline/`. Inputs are read from `../data/processed/<instrument>/`: `missingness_features.csv.gz` is used when present, otherwise `missingness_features.csv`, together with `sample_labels.csv`. Per-instrument settings are read from `../config/reported_cv.csv`.
 
 ```bash
-# Full comparison; retain the score cache outside the repository.
+# Run the full comparison and retain its score cache outside the repository.
 python -B run.py \
   --data-dir ../data/processed \
   --work-dir /tmp/msqc_ablation_cache \
   --output-dir ../results/figures/revision
 
-# Optional supplementary evaluation from the same score cache.
+# Optionally compute supplementary diagnostics from the retained cache.
 python -B evaluate.py \
   --work-dir /tmp/msqc_ablation_cache \
   --results-dir ../results/figures/revision
 
-# Redraw S11 from the generated fold-level CSV.
+# Redraw Supplementary Figure 11 from the generated fold-level table.
 python -B plot.py --results-dir ../results/figures/revision
-
-# Separately rerun LOIO from the original DDA abundance tables.
-python -B ../loio/scripts/reproduce.py all \
-  --raw-dir ../data/raw/dda \
-  --work-dir ../loio/data/reproduction \
-  --device cuda
 ```
-
-Comparison outputs go to `../results/figures/revision/`; new LOIO models, calibrations and results go to `../loio/data/reproduction/`.
